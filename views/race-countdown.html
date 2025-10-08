@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Race Countdown - Beachside Racetrack</title>
+    <link rel="stylesheet" href="/css/race-countdown.css">
+</head>
+<body>
+    <div class="countdown-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏁 RACE COUNTDOWN</h1>
+        </div>
+
+        <!-- Countdown Display -->
+        <div class="countdown-content" id="countdownContent">
+            <div class="no-race-message" id="noRaceMessage">
+                <div class="message-icon">⏱️</div>
+                <div class="message-text">No active race</div>
+                <div class="message-subtext">Waiting for race to begin...</div>
+            </div>
+
+            <div class="countdown-display hidden" id="countdownDisplay">
+                <div class="race-name" id="raceName"></div>
+                <div class="timer-section">
+                    <div class="timer-label">TIME REMAINING</div>
+                    <div class="timer-display" id="timerDisplay">10:00</div>
+                </div>
+                <div class="race-status" id="raceStatus">
+                    <div class="status-indicator" id="statusIndicator"></div>
+                    <div class="status-text" id="statusText">RACE IN PROGRESS</div>
+                </div>
+            </div>
+
+            <div class="race-finished-message hidden" id="raceFinishedMessage">
+                <div class="message-icon">🏁</div>
+                <div class="message-text">Race Finished</div>
+                <div class="message-subtext">Please return to the paddock</div>
+            </div>
+        </div>
+
+        <!-- Fullscreen Button -->
+        <button class="fullscreen-btn" id="fullscreenBtn" onclick="toggleFullscreen()">
+            <span class="fullscreen-icon">⛶</span>
+            Fullscreen
+        </button>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/race-countdown.js"></script>
+</body>
+</html>

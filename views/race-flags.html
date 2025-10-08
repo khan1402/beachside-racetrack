@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Race Flags - Beachside Racetrack</title>
+    <link rel="stylesheet" href="/css/race-flags.css">
+</head>
+<body>
+    <div class="flag-container" id="flagContainer">
+        <!-- Safe Flag (Green) -->
+        <div class="flag safe hidden" id="safeFlag">
+            <div class="flag-content">
+                <div class="flag-color"></div>
+            </div>
+        </div>
+
+        <!-- Hazard Flag (Yellow) -->
+        <div class="flag hazard hidden" id="hazardFlag">
+            <div class="flag-content">
+                <div class="flag-color"></div>
+            </div>
+        </div>
+
+        <!-- Danger Flag (Red) -->
+        <div class="flag danger" id="dangerFlag">
+            <div class="flag-content">
+                <div class="flag-color"></div>
+            </div>
+        </div>
+
+        <!-- Finish Flag (Chequered) -->
+        <div class="flag finish hidden" id="finishFlag">
+            <div class="flag-content">
+                <div class="flag-pattern">
+                    <div class="checker-row">
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                    </div>
+                    <div class="checker-row">
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                    </div>
+                    <div class="checker-row">
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                    </div>
+                    <div class="checker-row">
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                    </div>
+                    <div class="checker-row">
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                    </div>
+                    <div class="checker-row">
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                        <div class="checker white"></div>
+                        <div class="checker black"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fullscreen Button -->
+        <button class="fullscreen-btn" id="fullscreenBtn" onclick="toggleFullscreen()">
+            <span class="fullscreen-icon">⛶</span>
+            Fullscreen
+        </button>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/race-flags.js"></script>
+</body>
+</html>

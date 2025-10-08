@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beachside Racetrack – Interfaces</title>
+  <meta name="color-scheme" content="dark light" />
+  <style>
+    :root{
+      --bg-1:#0a0f1b;
+      --bg-2:#101827;         /* dark card */
+      --bg-3:#0f1629;         /* header band */
+      --border:#1f2937;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --glow:#39ff88;         /* neon green accent (matches SAFE) */
+      --warn:#f59e0b;         /* amber (matches HAZARD vibe) */
+      --danger:#ef4444;       /* red (matches DANGER vibe) */
+      --card-radius:16px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    * { box-sizing:border-box }
+    html,body{ height:100% }
+    body{
+      margin:0; color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 20% -10%, #111b33 0%, transparent 60%),
+        radial-gradient(900px 600px at 85% 10%, #0d152a 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg-1), #0b1322 60%, #0a1020 100%);
+      font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    header{
+      position:sticky; top:0; z-index:1;
+      background:linear-gradient(180deg, var(--bg-3), rgba(16,24,39,.85));
+      backdrop-filter:saturate(1.2) blur(6px);
+      border-bottom:1px solid var(--border);
+    }
+    .wrap{ max-width:1200px; margin:auto; padding:22px 20px }
+    h1{
+      margin:0; font-weight:800; letter-spacing:.3px;
+      display:flex; align-items:center; gap:12px; font-size: clamp(20px, 3vw, 28px);
+    }
+    .flag{ font-size:1.2em; filter:drop-shadow(0 2px 6px rgba(0,0,0,.4)) }
+
+    main{ max-width:1200px; margin:32px auto; padding:0 20px }
+    .hint{
+      color:var(--muted);
+      font-size:14px; margin:0 0 18px;
+    }
+    code { background:#0b1322; padding:2px 8px; border-radius:8px; border:1px solid var(--border) }
+
+    .grid{
+      display:grid; gap:16px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .card{
+      display:block; position:relative; overflow:hidden;
+      background:linear-gradient(180deg, #0f172a, #0e1726);
+      border:1px solid var(--border);
+      border-radius:var(--card-radius);
+      box-shadow:var(--shadow);
+      padding:18px 18px 16px 18px;
+      text-decoration:none; color:inherit;
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .card:hover, .card:focus-visible{
+      transform: translateY(-2px);
+      border-color: rgba(57,255,136,.45);
+      box-shadow: 0 0 0 4px rgba(57,255,136,.1), var(--shadow);
+      outline:none;
+    }
+    .card .icon{
+      width:36px; height:36px; border-radius:10px;
+      display:grid; place-items:center; font-size:18px;
+      margin-bottom:12px; color:#0a0f1b; font-weight:700;
+      background:linear-gradient(135deg, rgba(57,255,136,.95), rgba(57,255,136,.7));
+      box-shadow:0 6px 16px rgba(57,255,136,.25), inset 0 0 0 1px rgba(255,255,255,.25);
+    }
+    .card h3{ margin:0 0 6px; font-size:18px; letter-spacing:.2px }
+    .card p{ margin:0; color:var(--muted); font-size:14px }
+
+    /* subtle color variations to echo page personas */
+    .amber   { background:linear-gradient(135deg, rgba(245,158,11,.95), rgba(245,158,11,.7)) }
+    .red     { background:linear-gradient(135deg, rgba(239,68,68,.95), rgba(239,68,68,.7)) }
+    .blue    { background:linear-gradient(135deg, rgba(96,165,250,.95), rgba(96,165,250,.7)) }
+    .purple  { background:linear-gradient(135deg, rgba(167,139,250,.95), rgba(167,139,250,.7)) }
+
+    footer{ color:var(--muted); font-size:12px; text-align:center; margin:28px 0 40px }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1><span class="flag">🏁</span> Beachside Racetrack – Interfaces</h1>
+    </div>
+  </header>
+
+  <main>
+    <p class="hint">
+      Open any interface below (works on LAN too, e.g.
+      <code>http://&lt;your-ip&gt;:3000/leader-board</code>).
+    </p>
+
+    <div class="grid" role="list">
+      <a class="card" href="/front-desk" target="_blank" role="listitem" aria-label="Front Desk">
+        <div class="icon blue">FD</div>
+        <h3>Front Desk</h3>
+        <p>/front-desk</p>
+      </a>
+
+      <a class="card" href="/race-control" target="_blank" role="listitem" aria-label="Race Control">
+        <div class="icon amber">RC</div>
+        <h3>Race Control</h3>
+        <p>/race-control</p>
+      </a>
+
+      <a class="card" href="/lap-line-tracker" target="_blank" role="listitem" aria-label="Lap-line Tracker">
+        <div class="icon purple">LT</div>
+        <h3>Lap-line Tracker</h3>
+        <p>/lap-line-tracker</p>
+      </a>
+
+      <a class="card" href="/leader-board" target="_blank" role="listitem" aria-label="Leader Board">
+        <div class="icon">LB</div>
+        <h3>Leader Board</h3>
+        <p>/leader-board</p>
+      </a>
+
+      <a class="card" href="/next-race" target="_blank" role="listitem" aria-label="Next Race">
+        <div class="icon">NR</div>
+        <h3>Next Race</h3>
+        <p>/next-race</p>
+      </a>
+
+      <a class="card" href="/race-countdown" target="_blank" role="listitem" aria-label="Race Countdown">
+        <div class="icon amber">⏱</div>
+        <h3>Race Countdown</h3>
+        <p>/race-countdown</p>
+      </a>
+
+      <a class="card" href="/race-flags" target="_blank" role="listitem" aria-label="Race Flags">
+        <div class="icon red">🏁</div>
+        <h3>Race Flags</h3>
+        <p>/race-flags</p>
+      </a>
+    </div>
+
+    <footer>Tip: Add this page to Favorites to quickly jump to each display.</footer>
+  </main>
+</body>
+</html>

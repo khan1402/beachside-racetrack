@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Race - Beachside Racetrack</title>
+    <link rel="stylesheet" href="/css/next-race.css">
+</head>
+<body>
+    <div class="next-race-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏁 NEXT RACE</h1>
+        </div>
+
+        <!-- Race Information -->
+        <div class="race-content" id="raceContent">
+            <div class="no-race-message" id="noRaceMessage">
+                <div class="message-icon">⏳</div>
+                <div class="message-text">No upcoming races</div>
+                <div class="message-subtext">Please check back later</div>
+            </div>
+
+            <div class="race-info hidden" id="raceInfo">
+                <div class="race-name" id="raceName"></div>
+                <div class="drivers-section">
+                    <h2>Drivers & Cars</h2>
+                    <div class="drivers-grid" id="driversGrid">
+                        <!-- Driver cards will be populated here -->
+                    </div>
+                </div>
+                <div class="instructions" id="instructions">
+                    <div class="instruction-text">Please proceed to the paddock when your race is called</div>
+                </div>
+            </div>
+
+            <div class="race-ended-message hidden" id="raceEndedMessage">
+                <div class="message-icon">🏁</div>
+                <div class="message-text">Race session ended</div>
+                <div class="message-subtext">Please proceed to the paddock</div>
+            </div>
+        </div>
+
+        <!-- Fullscreen Button -->
+        <button class="fullscreen-btn" id="fullscreenBtn" onclick="toggleFullscreen()">
+            <span class="fullscreen-icon">⛶</span>
+            Fullscreen
+        </button>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/next-race.js"></script>
+</body>
+</html>

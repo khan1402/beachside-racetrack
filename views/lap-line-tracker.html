@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lap-line Tracker - Beachside Racetrack</title>
+  <link rel="stylesheet" href="/css/lap-line-tracker.css">
+</head>
+<body>
+  <!-- Authentication Overlay -->
+  <div id="authOverlay" class="auth-overlay">
+    <div class="auth-modal">
+      <h2>Lap-line Tracker Access</h2>
+      <p>Enter your access key to continue</p>
+      <div class="form-group">
+        <label for="accessKeyInput">Access Key</label>
+        <input type="password" id="accessKeyInput" placeholder="Access Key">
+      </div>
+      <button class="btn btn-primary" onclick="accessLapLine()" style="width: 100%;">Access Lap-line Tracker</button>
+      <div id="authError" class="auth-error hidden"></div>
+    </div>
+  </div>
+
+  <!-- Main Application -->
+  <div id="mainApp" class="main-app hidden">
+    <!-- Flag indicator shows the current race mode as a coloured flag -->
+    <div id="raceFlagIndicator" class="race-flag-indicator"></div>
+    <div id="lapButtons" class="lap-buttons-container"></div>
+    <!-- Container to display live lap details for each driver -->
+    <div id="lapDetails" class="lap-details-container"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/lap-line-tracker.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Front Desk - Beachside Racetrack</title>
+    <link rel="stylesheet" href="/css/front-desk.css">
+</head>
+<body>
+    <!-- Authentication Overlay -->
+    <div id="authOverlay" class="auth-overlay">
+        <div class="auth-modal">
+            <h2>Front Desk Access</h2>
+            <p>Enter your access key to continue</p>
+            <div class="form-group">
+                <label for="accessKeyInput">Access Key</label>
+                <input type="password" id="accessKeyInput" placeholder="Access Key">
+            </div>
+            <button class="btn btn-primary" onclick="accessFrontDesk()" style="width: 100%;">Access Front Desk</button>
+            <div id="authError" class="auth-error hidden"></div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="main-app hidden">
+        <!-- Left Panel: Upcoming Race Sessions -->
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Upcoming Race Sessions</h2>
+                <button class="btn btn-primary" onclick="showAddRaceModal()">+ New Race</button>
+            </div>
+            <div class="panel-content">
+                <div id="racesList">
+                    <div class="empty-state">
+                        <h3>No upcoming races</h3>
+                        <p>Click "New Race" to create your first race session</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Driver Management -->
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Driver Management</h2>
+                <button id="addDriverBtn" class="btn btn-primary hidden" onclick="showAddDriverModal()">+ Add Driver</button>
+            </div>
+            <div class="panel-content">
+                <div id="driversPanel">
+                    <div class="empty-state">
+                        <h3>Select a race session</h3>
+                        <p>Choose a race from the left panel to manage its drivers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Race Modal -->
+    <div id="addRaceModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Add New Race</h2>
+            <div class="form-group">
+                <label for="raceNameInput">Race Name</label>
+                <input type="text" id="raceNameInput" placeholder="e.g., Morning Practice Session">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="addRace()">Add Race</button>
+                <button class="btn btn-secondary" onclick="hideAddRaceModal()">Cancel</button>
+            </div>
+            <div id="addRaceError" class="error-message hidden"></div>
+        </div>
+    </div>
+
+    <!-- Add Driver Modal -->
+    <div id="addDriverModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Add Driver</h2>
+            <div class="form-group">
+                <label for="driverNameInput">Driver Name</label>
+                <input type="text" id="driverNameInput" placeholder="Enter driver name">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="addDriver()">Add Driver</button>
+                <button class="btn btn-secondary" onclick="hideAddDriverModal()">Cancel</button>
+            </div>
+            <div id="addDriverError" class="error-message hidden"></div>
+        </div>
+    </div>
+
+    <!-- Edit Driver Modal -->
+    <div id="editDriverModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Edit Driver</h2>
+            <div class="form-group">
+                <label for="editDriverNameInput">Driver Name</label>
+                <input type="text" id="editDriverNameInput" placeholder="Enter driver name">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="updateDriver()">Update Driver</button>
+                <button class="btn btn-secondary" onclick="hideEditDriverModal()">Cancel</button>
+            </div>
+            <div id="editDriverError" class="error-message hidden"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/front-desk.js"></script>
+</body>
+</html>
+

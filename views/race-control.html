@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Race Control - Beachside Racetrack</title>
+  <link rel="stylesheet" href="/css/race-control.css">
+</head>
+<body>
+  <!-- Authentication Overlay -->
+  <div id="authOverlay" class="auth-overlay">
+    <div class="auth-modal">
+      <h2>Race Control Access</h2>
+      <p>Enter your access key to continue</p>
+      <div class="form-group">
+        <label for="accessKeyInput">Access Key</label>
+        <input type="password" id="accessKeyInput" placeholder="Access Key">
+      </div>
+      <button class="btn btn-primary" onclick="accessRaceControl()" style="width: 100%;">Access Race Control</button>
+      <div id="authError" class="auth-error hidden"></div>
+    </div>
+  </div>
+
+  <!-- Main Application -->
+  <div id="mainApp" class="main-app hidden">
+    <div id="raceControlContainer" class="race-control-container"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/race-control.js"></script>
+</body>
+</html>

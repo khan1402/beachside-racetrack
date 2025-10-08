@@ -1,0 +1,208 @@
+/* Base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Authentication overlay (reuse styles from other interfaces) */
+.auth-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.auth-modal {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+}
+.auth-modal h2 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+.auth-modal p {
+  margin-bottom: 1.5rem;
+  color: #666;
+}
+.form-group {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #333;
+}
+.form-group input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+.form-group input:focus {
+  outline: none;
+  border-color: #dc3545;
+}
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+.btn-primary {
+  background-color: #dc3545;
+  color: white;
+}
+.btn-primary:hover {
+  background-color: #c82333;
+  transform: translateY(-1px);
+}
+.auth-error {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+  border: 1px solid #f5c6cb;
+}
+.hidden {
+  display: none !important;
+}
+
+/* Lap-line tracker container */
+.main-app {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.lap-buttons-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+}
+.lap-button {
+  flex: 1 1 calc(50% - 1.5rem);
+  padding: 2rem;
+  font-size: 2rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  background-color: #dc3545;
+  transition: transform 0.1s, background-color 0.2s;
+}
+.lap-button:hover {
+  background-color: #c82333;
+  transform: translateY(-2px);
+}
+/* Full-width on very small screens */
+@media (max-width: 600px) {
+  .lap-button {
+    flex: 1 1 100%;
+  }
+}
+
+/* Message styling */
+.lap-message {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #666;
+  margin-top: 2rem;
+}
+
+/* Lap details table styling */
+.lap-details-container {
+  margin-top: 2rem;
+  overflow-x: auto;
+}
+.lap-details-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.lap-details-table th,
+.lap-details-table td {
+  padding: 0.5rem;
+  text-align: left;
+  font-size: 1rem;
+}
+.lap-details-table th {
+  background-color: #e9ecef;
+  font-weight: 600;
+}
+.lap-details-table tr:nth-child(odd) td {
+  background-color: #f8f9fa;
+}
+.lap-details-table tr:nth-child(even) td {
+  background-color: #ffffff;
+}
+
+/*
+ * Race Flag Indicator
+ * Displays a coloured flag at the top of the Lap-line Tracker to
+ * communicate the current race mode (Safe, Hazard, Danger or Finish).
+ * The indicator uses a fixed height and takes full width. Each
+ * mode applies a different background colour or pattern defined via
+ * modifier classes below.
+ */
+.race-flag-indicator {
+  width: 100%;
+  height: 120px;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Safe flag: solid green */
+.flag-safe {
+  background-color: #28a745;
+}
+
+/* Hazard flag: solid yellow */
+.flag-hazard {
+  background-color: #ffc107;
+}
+
+/* Danger flag: solid red */
+.flag-danger {
+  background-color: #dc3545;
+}
+
+/* Finish flag: chequered black and white pattern */
+.flag-finish {
+  background-image: repeating-linear-gradient(
+    45deg,
+    #ffffff 0,
+    #ffffff 20px,
+    #000000 20px,
+    #000000 40px
+  );
+}

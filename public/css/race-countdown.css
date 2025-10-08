@@ -1,0 +1,386 @@
+/* Race Countdown Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+    color: #ffffff;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.countdown-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.header h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    letter-spacing: 3px;
+}
+
+/* Countdown Content */
+.countdown-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 800px;
+}
+
+/* No Race Message */
+.no-race-message {
+    text-align: center;
+    animation: fadeIn 1s ease-out;
+}
+
+.message-icon {
+    font-size: 8rem;
+    margin-bottom: 40px;
+    opacity: 0.8;
+    animation: rotate 4s linear infinite;
+}
+
+.message-text {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.message-subtext {
+    font-size: 1.5rem;
+    color: #cccccc;
+    opacity: 0.8;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Countdown Display */
+.countdown-display {
+    text-align: center;
+    width: 100%;
+    animation: slideUp 0.8s ease-out;
+}
+
+.race-name {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 60px;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Timer Section */
+.timer-section {
+    margin-bottom: 60px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.timer-label {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #cccccc;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.timer-display {
+    font-size: 8rem;
+    font-weight: 800;
+    font-family: 'Courier New', monospace;
+    color: #00ff88;
+    text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+    animation: timerPulse 1s ease-in-out infinite;
+    line-height: 1;
+}
+
+.timer-display.warning {
+    color: #ffaa00;
+    text-shadow: 0 0 20px rgba(255, 170, 0, 0.5);
+    animation: timerWarning 0.5s ease-in-out infinite;
+}
+
+.timer-display.critical {
+    color: #ff4444;
+    text-shadow: 0 0 20px rgba(255, 68, 68, 0.5);
+    animation: timerCritical 0.3s ease-in-out infinite;
+}
+
+@keyframes timerPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+@keyframes timerWarning {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+@keyframes timerCritical {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+}
+
+/* Race Status */
+.race-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.status-indicator {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 20px;
+    animation: statusPulse 2s ease-in-out infinite;
+}
+
+.status-indicator.safe {
+    background: #00ff88;
+    box-shadow: 0 0 25px rgba(0, 255, 136, 0.6);
+}
+
+.status-indicator.hazard {
+    background: #ffaa00;
+    box-shadow: 0 0 25px rgba(255, 170, 0, 0.6);
+}
+
+.status-indicator.danger {
+    background: #ff4444;
+    box-shadow: 0 0 25px rgba(255, 68, 68, 0.6);
+}
+
+.status-indicator.finish {
+    background: linear-gradient(45deg, #000 25%, #fff 25%, #fff 50%, #000 50%, #000 75%, #fff 75%);
+    background-size: 10px 10px;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+}
+
+@keyframes statusPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.status-text {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.status-text.safe { color: #00ff88; }
+.status-text.hazard { color: #ffaa00; }
+.status-text.danger { color: #ff4444; }
+.status-text.finish { color: #ffffff; }
+
+/* Race Finished Message */
+.race-finished-message {
+    text-align: center;
+    animation: fadeIn 1s ease-out;
+}
+
+.race-finished-message .message-icon {
+    font-size: 8rem;
+    margin-bottom: 40px;
+    color: #ffd700;
+    animation: celebration 1s ease-in-out infinite;
+}
+
+.race-finished-message .message-text {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.race-finished-message .message-subtext {
+    font-size: 2rem;
+    color: #00ff88;
+    font-weight: 600;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes celebration {
+    0%, 100% { transform: rotate(-5deg) scale(1); }
+    50% { transform: rotate(5deg) scale(1.1); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* Fullscreen Button */
+.fullscreen-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    padding: 15px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.fullscreen-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.fullscreen-icon {
+    font-size: 1.3rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .header h1 {
+        font-size: 3rem;
+    }
+    
+    .timer-display {
+        font-size: 6rem;
+    }
+    
+    .race-name {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .countdown-container {
+        padding: 20px;
+    }
+    
+    .header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+    }
+    
+    .race-name {
+        font-size: 1.8rem;
+        padding: 15px;
+        margin-bottom: 40px;
+    }
+    
+    .timer-section {
+        padding: 30px 20px;
+        margin-bottom: 40px;
+    }
+    
+    .timer-display {
+        font-size: 4rem;
+    }
+    
+    .timer-label {
+        font-size: 1.2rem;
+    }
+    
+    .status-indicator {
+        width: 40px;
+        height: 40px;
+        margin-right: 15px;
+    }
+    
+    .status-text {
+        font-size: 1.5rem;
+    }
+    
+    .message-text {
+        font-size: 2rem;
+    }
+    
+    .message-subtext {
+        font-size: 1.2rem;
+    }
+    
+    .race-finished-message .message-text {
+        font-size: 2.5rem;
+    }
+    
+    .race-finished-message .message-subtext {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .timer-display {
+        font-size: 3rem;
+    }
+    
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .race-name {
+        font-size: 1.5rem;
+    }
+    
+    .status-text {
+        font-size: 1.2rem;
+    }
+}
+
+/* Hidden class */
+.hidden {
+    display: none !important;
+}

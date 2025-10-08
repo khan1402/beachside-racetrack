@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leader Board TEST - Beachside Racetrack</title>
+    <link rel="stylesheet" href="/css/leader-board.css">
+    <style>
+        .test-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: red;
+            color: white;
+            text-align: center;
+            padding: 5px;
+            font-weight: bold;
+            z-index: 10000;
+        }
+        .leader-board-container {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-banner">🧪 TESTING VERSION - CHECK CONSOLE FOR LOGS</div>
+    
+    <div class="leader-board-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏁 LEADER BOARD (TEST)</h1>
+            <div class="race-info">
+                <div class="race-name" id="raceName">No Active Race</div>
+                <div class="race-timer" id="raceTimer">--:--</div>
+            </div>
+        </div>
+
+        <!-- Flag Status -->
+        <div class="flag-status" id="flagStatus">
+            <div class="flag-indicator danger" id="flagIndicator"></div>
+            <div class="flag-text" id="flagText">DANGER</div>
+        </div>
+
+        <!-- Leader Board Table -->
+        <div class="leaderboard-table">
+            <div class="table-header">
+                <div class="pos-col">POS</div>
+                <div class="driver-col">DRIVER</div>
+                <div class="car-col">CAR</div>
+                <div class="lap-col">LAP</div>
+                <div class="time-col">BEST TIME</div>
+            </div>
+            <div class="table-body" id="leaderboardBody">
+                <div class="no-race-message" id="noRaceMessage">
+                    <div class="message-icon">🏎️</div>
+                    <div class="message-text">No active race session</div>
+                    <div class="message-subtext">Waiting for race to begin...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fullscreen Button -->
+        <button class="fullscreen-btn" id="fullscreenBtn" onclick="toggleFullscreen()">
+            <span class="fullscreen-icon">⛶</span>
+            Fullscreen
+        </button>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/leader-board-simple.js"></script>
+    
+    <script>
+        function toggleFullscreen() {
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+            } else {
+                document.documentElement.requestFullscreen();
+            }
+        }
+    </script>
+</body>
+</html>

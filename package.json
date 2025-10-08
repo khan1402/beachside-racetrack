@@ -1,0 +1,25 @@
+{
+  "name": "racetrack-mvp",
+  "version": "1.0.0",
+  "description": "Beachside Racetrack Management System MVP",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "RACE_DURATION_MINUTES=1 node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "racetrack",
+    "racing",
+    "real-time",
+    "socket.io"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  }
+}

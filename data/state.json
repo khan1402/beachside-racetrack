@@ -1,0 +1,137 @@
+{
+  "upcomingRaces": [
+    {
+      "id": "mghy77le02bljlxzelyk",
+      "name": "Evening",
+      "drivers": [
+        {
+          "id": "mghy7b7iymo65h6gthr",
+          "name": "HE",
+          "carNumber": 1
+        },
+        {
+          "id": "mghy7cwnqxv7qmr0qgj",
+          "name": "She",
+          "carNumber": 2
+        },
+        {
+          "id": "mghy7elege9injqk5b",
+          "name": "You",
+          "carNumber": 3
+        },
+        {
+          "id": "mghy7hc0rotq3mpqktn",
+          "name": "They",
+          "carNumber": 4
+        },
+        {
+          "id": "mghy7ijc7nsr1pgfgcl",
+          "name": "We",
+          "carNumber": 5
+        },
+        {
+          "id": "mghy7ke38rn252d9v7n",
+          "name": "Them",
+          "carNumber": 6
+        },
+        {
+          "id": "mghy7mbr44vi8caslt7",
+          "name": "theur",
+          "carNumber": 7
+        },
+        {
+          "id": "mghy7oc1z9xwohqvb1",
+          "name": "Fool",
+          "carNumber": 8
+        }
+      ],
+      "status": "upcoming",
+      "createdAt": "2025-10-08T12:11:35.858Z"
+    },
+    {
+      "id": "mghyfrx2hcso0wvezdu",
+      "name": "evening",
+      "drivers": [],
+      "status": "upcoming",
+      "createdAt": "2025-10-08T12:18:15.446Z"
+    }
+  ],
+  "currentRace": null,
+  "previousRace": {
+    "id": "mghy4uvgpzibjphbg7t",
+    "name": "Morning",
+    "drivers": [
+      {
+        "id": "mghy57n50chwtbulpbwd",
+        "name": "Hance",
+        "carNumber": 1,
+        "currentLap": 0,
+        "fastestLapTime": null,
+        "lastLapTimestamp": null
+      },
+      {
+        "id": "mghy59lcxae33ycc56g",
+        "name": "No",
+        "carNumber": 2,
+        "currentLap": 0,
+        "fastestLapTime": null,
+        "lastLapTimestamp": null
+      },
+      {
+        "id": "mghy5bleq6jasqck89g",
+        "name": "Yes",
+        "carNumber": 3,
+        "currentLap": 0,
+        "fastestLapTime": null,
+        "lastLapTimestamp": null
+      },
+      {
+        "id": "mghy5df3u1avvf1xfw",
+        "name": "Big",
+        "carNumber": 4,
+        "currentLap": 0,
+        "fastestLapTime": null,
+        "lastLapTimestamp": null
+      },
+      {
+        "id": "mghy5h4rqmxegfxexv",
+        "name": "Small",
+        "carNumber": 5,
+        "currentLap": 0,
+        "fastestLapTime": null,
+        "lastLapTimestamp": null
+      },
+      {
+        "id": "mghy5jdqba56pssz4hd",
+        "name": "Fool",
+        "carNumber": 6,
+        "currentLap": 0,
+        "fastestLapTime": null,
+        "lastLapTimestamp": null
+      },
+      {
+        "id": "mghy5lbfhv19nnpkbkp",
+        "name": "He",
+        "carNumber": 7,
+        "currentLap": 0,
+        "fastestLapTime": null,
+        "lastLapTimestamp": null
+      },
+      {
+        "id": "mghy5mruqve6kvhult",
+        "name": "She",
+        "carNumber": 8,
+        "currentLap": 0,
+        "fastestLapTime": null,
+        "lastLapTimestamp": null
+      }
+    ],
+    "status": "finished",
+    "createdAt": "2025-10-08T12:09:46.060Z",
+    "safeMarkedAt": 1759925427909
+  },
+  "raceMode": "Danger",
+  "raceDuration": 600000,
+  "raceStartTime": null,
+  "raceEndTime": null
+}
