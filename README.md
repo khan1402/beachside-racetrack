@@ -12,7 +12,7 @@ A comprehensive real-time race management system for Beachside Racetrack, built 
 
 1. **Navigate to the project directory:**
    ```bash
-   cd racetrack-debug
+   cd racetrack
    ```
 
 2. **Install dependencies:**
