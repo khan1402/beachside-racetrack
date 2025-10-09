@@ -144,19 +144,40 @@ function createDriverCard(driver) {
   return card;
 }
 
+function isRaceCurrentlyRunning() {
+  // If the server still has a currentRace object, treat it as running.
+  // (When the Safety Official ends the session, currentRace should become null.)
+  return !!raceState.currentRace; // If there is a race currently stored in raceState.currentRace, return true (yes, a race is running).
+}
+
 // Update instructions area (banner) based on race status
 function updateInstructions(race) {
   const instructions = document.getElementById('instructions');
   const instructionText = document.querySelector('.instruction-text');
   if (!instructions || !instructionText) return;
 
+  const running = isRaceCurrentlyRunning();
+
   if (race.status === 'safe_to_start') {
-    instructionText.textContent = 'Your race is ready! Please proceed to the paddock immediately.';
-    instructions.style.background  = 'rgba(0, 255, 136, 0.2)';
-    instructions.style.borderColor = 'rgba(0, 255, 136, 0.5)';
-    instructions.style.animation   = 'urgentGlow 1s ease-in-out infinite alternate';
+    if (running) {
+      // A race is still on track → be-on-standby wording (not "immediately")
+      instructionText.textContent =
+        "You're up next. Please stand by near the paddock; we'll call you as soon as the current race ends.";
+      instructions.style.background  = 'rgba(0, 255, 136, 0.12)';
+      instructions.style.borderColor = 'rgba(0, 255, 136, 0.35)';
+      instructions.style.animation   = 'glow 2s ease-in-out infinite alternate';
+    } else {
+      // No race running (session ended) → now we can ask them to proceed immediately
+      instructionText.textContent =
+        'Your race is ready! Please proceed to the paddock immediately.';
+      instructions.style.background  = 'rgba(0, 255, 136, 0.2)';
+      instructions.style.borderColor = 'rgba(0, 255, 136, 0.5)';
+      instructions.style.animation   = 'urgentGlow 1s ease-in-out infinite alternate';
+    }
   } else {
-    instructionText.textContent = 'Please proceed to the paddock when your race is called.';
+    // Not safe_to_start yet → general waiting message
+    instructionText.textContent =
+      'Please proceed to the paddock when your race is called.';
     instructions.style.background  = 'rgba(0, 255, 136, 0.1)';
     instructions.style.borderColor = 'rgba(0, 255, 136, 0.3)';
     instructions.style.animation   = 'glow 2s ease-in-out infinite alternate';
