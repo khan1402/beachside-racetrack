@@ -63,6 +63,12 @@ function buildRaceControlUI() {
     timerIntervalId = null;
   }
 
+  updateRCTimer();
+// Only start the ticking interval if the race is not finished
+if (rcState.raceMode !== 'Finish') {
+    timerIntervalId = setInterval(updateRCTimer, 1000);
+}
+
   const currentRace = rcState.currentRace;
 
   // Choose the earliest race that was marked safe. Fallback to createdAt.
@@ -165,6 +171,10 @@ function buildRaceControlUI() {
 function updateRCTimer() {
   const timerEl = document.getElementById('timer');
   if (!timerEl || !rcState.raceEndTime) return;
+  if (rcState.raceMode === 'Finish') {
+    timerEl.textContent = '00:00';
+    return;
+}
   const remaining = rcState.raceEndTime - Date.now();
   if (remaining <= 0) {
     timerEl.textContent = '00:00';

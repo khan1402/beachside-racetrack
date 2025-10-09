@@ -42,10 +42,10 @@ function initializeSocket() {
     });
     
     socket.on('raceModeChanged', (data) => {
-        console.log('Leader Board: Received raceModeChanged', data);
-        raceState = data.state;
-        updateFlagStatus();
+    raceState = data.state;
+    updateLeaderBoard(); // instead of just updateFlagStatus()
     });
+
     
     socket.on('connect', () => {
         console.log('Leader Board: Socket connected');
@@ -98,10 +98,14 @@ function updateLeaderBoard() {
         raceName.textContent = raceState.currentRace.name;
     }
     
-    // Start timer if not already running
-    if (!raceTimer && raceState.raceStartTime) {
-        startRaceTimer();
+    // Handle timer based on race mode
+    if (raceState.raceMode === 'Finish') {
+    stopRaceTimer();  // clears the interval if running
+    updateTimer();    // forces display to show 00:00
+    } else if (!raceTimer && raceState.raceStartTime) {
+    startRaceTimer();
     }
+
     
     // Sort drivers by best lap time (fastest first), then by lap count (most laps first)
     console.log('Leader Board: Raw driver data:', raceState.currentRace.drivers);
@@ -300,11 +304,17 @@ function updateFlagStatus() {
 
 // Start the race timer
 function startRaceTimer() {
-    if (raceTimer) {
-        clearInterval(raceTimer);
+    if (raceTimer) clearInterval(raceTimer);
+    updateTimer(); // update display once
+
+    // avoid creating a new interval if finished
+    if (
+        raceState.raceMode === 'Finish' ||
+        !raceState.currentRace ||
+        !raceState.raceStartTime
+    ) {
+        return;
     }
-    
-    updateTimer();
     raceTimer = setInterval(updateTimer, 1000);
 }
 
@@ -318,12 +328,12 @@ function stopRaceTimer() {
 
 // Update the race timer display
 function updateTimer() {
-    const timerElement = document.getElementById('raceTimer');
     
-    if (!raceState.currentRace || !raceState.raceStartTime) {
-        if (timerElement.textContent !== '--:--') {
-            timerElement.textContent = '--:--';
-        }
+     const timerElement = document.getElementById('raceTimer');
+    // // When the race has been marked as finished, freeze the timer at 00:00 and stop updating
+    if (raceState.raceMode === 'Finish') {
+        timerElement.textContent = '00:00';
+        stopRaceTimer(); // stop the interval
         return;
     }
     
@@ -338,7 +348,6 @@ function updateTimer() {
         stopRaceTimer();
         return;
     }
-    
     const minutes = Math.floor(remaining / 60000);
     const seconds = Math.floor((remaining % 60000) / 1000);
     const newTime = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;

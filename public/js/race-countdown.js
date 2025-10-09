@@ -31,7 +31,10 @@ function initializeSocket() {
     
     socket.on('raceModeChanged', (data) => {
         raceState = data.state;
-        updateRaceStatus();
+        if (raceState.raceMode === 'Finish') {
+            stopCountdownTimer();
+        }
+       updateCountdownDisplay();
     });
     
     // Request initial state
@@ -55,11 +58,14 @@ function updateCountdownDisplay() {
         return;
     }
     
-    if (raceState.raceMode === 'Finish' && raceState.currentRace.endTime) {
-        // Race finished
-        showRaceFinishedMessage();
-        return;
-    }
+    if (raceState.raceMode === 'Finish') {
+       // Race finished (whether or not endTime exists)
+       stopCountdownTimer();
+       const timerDisplay = document.getElementById('timerDisplay');
+       if (timerDisplay) timerDisplay.textContent = '00:00';
+       showRaceFinishedMessage();
+       return;
+   }
     
     // Active race
     showCountdownDisplay();
@@ -111,10 +117,14 @@ function stopCountdownTimer() {
 function updateTimer() {
     const timerDisplay = document.getElementById('timerDisplay');
     
-    if (!raceState.currentRace || !raceState.raceStartTime) {
-        timerDisplay.textContent = '--:--';
-        return;
+if (!raceState.currentRace || !raceState.raceStartTime) {
+    if (timerDisplay.textContent !== '00:00') {
+        timerDisplay.textContent = '00:00';
     }
+    stopCountdownTimer(); // freezes the timer at 00:00
+    return;
+}
+
     
     const now = Date.now();
     const elapsed = now - raceState.raceStartTime; // how many ms passed
